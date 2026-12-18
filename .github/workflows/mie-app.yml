@@ -1,0 +1,23 @@
+name: Carica le mie app
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "mie-app/*.apk"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  carica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Ogni APK nella cartella mie-app va nella release "mie-app": sostituisce solo i file con lo stesso nome, il resto non si tocca.
+      - name: Pubblica sulla TV
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload mie-app mie-app/*.apk --clobber
